@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <dimen name="_16dp">16dp</dimen>
+    <dimen name="_18sp">18sp</dimen>
+    <string name="app_name">JavaMenu</string>
+    <string name="info">Info</string>
+    <string name="main_content_area">Main Content Area</string>
+    <string name="nav_header_desc">Аватар пользователя</string>
+    <string name="nav_header_subtitle">user@example.com</string>
+    <string name="nav_header_title">Имя пользователя</string>
+    <string name="navigation_drawer_close">Close Navigation Drawer</string>
+    <string name="navigation_drawer_open">Open Navigation Drawer</string>
+    <string name="settings">Settings</string>
+    <style name="Base.Theme.JavaMenu" parent="Theme.Material3.DayNight.NoActionBar">
+        
+        
+    </style>
+    <style name="Theme.JavaMenu" parent="Base.Theme.JavaMenu"/>
+</resources>

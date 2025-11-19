@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.example.javamenu.app-mergeDebugResources-33:/layout/activity_main.xml",
+        "source": "com.example.javamenu.app-main-36:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.javamenu.app-mergeDebugResources-33:/layout/nav_header_main.xml",
+        "source": "com.example.javamenu.app-main-36:/layout/nav_header_main.xml"
+    }
+]

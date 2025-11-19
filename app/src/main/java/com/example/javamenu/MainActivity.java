@@ -19,28 +19,23 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.example.javamenu.databinding.ActivityMainBinding;
+import com.example.javamenu.databinding.NavHeaderMainBinding; // Добавьте этот импорт
 import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
 
-    //private DrawerLayout drawerLayout;
-    //private TextView tvContent;
-
     private ActivityMainBinding binding;
+    private NavHeaderMainBinding headerBinding; // Binding для header
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        //setContentView(R.layout.activity_main);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         View view = binding.getRoot();
         setContentView(view);
 
-        /*Toolbar toolbar = findViewById(R.id.toolbar);*/
         setSupportActionBar(binding.toolbar);
 
-        //drawerLayout = findViewById(R.id.drawer_layout);
-        //NavigationView navigationView = findViewById(R.id.navigation_view);
         binding.navigationView.setNavigationItemSelectedListener(this);
 
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, binding.drawerLayout, binding.toolbar,
@@ -48,8 +43,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
         binding.drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
-
-        //tvContent = findViewById(R.id.tvContent);
 
         // Регистрируем контекстное меню для TextView
         registerForContextMenu(binding.tvContent);
@@ -61,6 +54,45 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 showPopupMenu(v);
             }
         });
+
+        setupNavigationHeader();
+    }
+
+
+    private void setupNavigationHeader() {
+        // Получаем header view и создаем binding для него
+        View headerView = binding.navigationView.getHeaderView(0);
+        headerBinding = NavHeaderMainBinding.bind(headerView);
+
+        // Устанавливаем данные пользователя через binding
+        setUserData("Иван Иванов", "ivan@example.com");
+
+        // Обработчик клика на аватар
+        headerBinding.imageView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(MainActivity.this, "Сменить аватар", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        // Обработчик клика на область header
+        headerView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                binding.tvContent.setText("Header clicked - открыть профиль");
+                binding.drawerLayout.closeDrawer(GravityCompat.START);
+            }
+        });
+    }
+
+
+    private void setUserData(String name, String email) {
+        if (headerBinding.textViewUserName != null) {
+            headerBinding.textViewUserName.setText(name);
+        }
+        if (headerBinding.textViewUserEmail != null) {
+            headerBinding.textViewUserEmail.setText(email);
+        }
     }
 
     // Создание меню Toolbar
