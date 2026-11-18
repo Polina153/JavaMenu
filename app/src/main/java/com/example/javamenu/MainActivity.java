@@ -8,15 +8,14 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.PopupMenu;
-import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.widget.Toolbar;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.example.javamenu.databinding.ActivityMainBinding;
 import com.google.android.material.navigation.NavigationView;
@@ -38,6 +37,25 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
         /*Toolbar toolbar = findViewById(R.id.toolbar);*/
         setSupportActionBar(binding.toolbar);
+
+        // Просим систему присылать нам информацию о системных барах
+        ViewCompat.setOnApplyWindowInsetsListener(binding.constraintLayout, (v, insets) -> {
+            // 1. Получаем высоту статус-бара (например, 24dp)
+            int statusBarHeight = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
+            // 2. Получаем высоту нав-бара (например, для отступа снизу)
+            int navBarHeight = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom;
+            // 3. Применяем отступы к Toolbar, чтобы его контент не заезжал под часы/камеру
+            v.setPadding(
+                    v.getPaddingLeft(),
+                    statusBarHeight,
+                    v.getPaddingRight(),
+                    v.getPaddingBottom()
+            );
+
+            v.setPaddingRelative(v.getPaddingStart(), statusBarHeight, v.getPaddingEnd(), v.getPaddingBottom());
+
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         //drawerLayout = findViewById(R.id.drawer_layout);
         //NavigationView navigationView = findViewById(R.id.navigation_view);
@@ -61,6 +79,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 showPopupMenu(v);
             }
         });
+
     }
 
     // Создание меню Toolbar
@@ -101,7 +120,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     // Создание контекстного меню для TextView
     @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo
+            menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.popup_menu, menu);
